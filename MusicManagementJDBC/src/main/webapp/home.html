@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Music Management System</title>
+<style>
+:root {
+    --primary: #F72585;
+    --secondary: #B5179E;
+    --purple: #720CF3;
+    --cyan: #4CC9F0;
+    --dark: #0a0a0a;
+    --glass: rgba(255, 255, 255, 0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    height: 100vh;
+    background: var(--dark);
+    overflow: hidden;
+    position: relative;
+}
+
+/* ANIMATED SHIFTING BACKGROUND */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, var(--primary), var(--secondary), var(--purple), #4CC9F0, #72CAEB, #58CCF0, #4CC9F0, var(--purple), var(--secondary), var(--primary));
+    background-size: 600% 600%;
+    animation: gradientShift 8s ease infinite;
+    z-index: -2;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* AURORA ORBS */
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    animation: orbFloat 20s infinite linear;
+}
+
+.orb1 {
+    width: 300px;
+    height: 300px;
+    background: var(--primary);
+    top: 10%;
+    left: 10%;
+}
+
+.orb2 {
+    width: 200px;
+    height: 200px;
+    background: var(--cyan);
+    bottom: 20%;
+    right: 20%;
+    animation-delay: -10s;
+}
+
+@keyframes orbFloat {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    33% { transform: translateY(-30px) rotate(120deg); }
+    66% { transform: translateY(30px) rotate(240deg); }
+}
+
+/* MAIN CONTAINER */
+.container {
+    position: relative;
+    z-index: 1;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* HEADER */
+.header {
+    text-align: center;
+    color: white;
+    margin-bottom: 40px;
+    text-shadow: 0 0 20px var(--cyan);
+}
+
+.header h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* MENU GRID */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    flex: 1;
+}
+
+.menu-card {
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.menu-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: 0.6s;
+}
+
+.menu-card:hover::before {
+    left: 100%;
+}
+
+.menu-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 50px rgba(247, 37, 133, 0.3);
+    border-color: var(--primary);
+}
+
+.menu-card h3 {
+    color: white;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    background: linear-gradient(45deg, var(--primary), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.menu-card p {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 20px;
+}
+
+.menu-card a {
+    display: inline-block;
+    padding: 12px 30px;
+    background: linear-gradient(45deg, var(--primary), var(--secondary));
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.menu-card:hover a {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(247, 37, 133, 0.5);
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+    margin-top: 20px;
+}
+</style>
+</head>
+<body>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<div class="container">
+    <header class="header">
+        <h1>Music Management System</h1>
+        <p>Professional Music Catalog Management</p>
+    </header>
+
+    <div class="menu-grid">
+        <div class="menu-card" onclick="window.open('addform.html', '_blank')">
+            <h3>Add Song</h3>
+            <p>Add new songs to the catalog</p>
+            <a href="addform.html" target="_blank">Add Song</a>
+        </div>
+        <div class="menu-card" onclick="window.open('searchform.html', '_blank')">
+            <h3>Search Song</h3>
+            <p>Find songs by ID</p>
+            <a href="searchform.html" target="_blank">Search</a>
+        </div>
+        <div class="menu-card" onclick="window.open('updateform.html', '_blank')">
+            <h3>Update Song</h3>
+            <p>Edit existing song details</p>
+            <a href="updateform.html" target="_blank">Update</a>
+        </div>
+        <div class="menu-card" onclick="window.open('deleteform.html', '_blank')">
+            <h3>Delete Song</h3>
+            <p>Remove songs from catalog</p>
+            <a href="deleteform.html" target="_blank">Delete</a>
+        </div>
+        <div class="menu-card" onclick="window.open('list.do', '_blank')">
+            <h3>List All Songs</h3>
+            <p>View complete music catalog</p>
+            <a href="list.do" target="_blank">View List</a>
+        </div>
+    </div>
+
+    <footer class="footer">&copy; 2026 Music Management System | Hyderabad, India</footer>
+</div>
+</body>
+</html>

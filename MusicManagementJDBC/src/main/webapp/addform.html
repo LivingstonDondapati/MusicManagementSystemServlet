@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Song</title>
+    <style>
+        :root {
+            --primary: #F72585;
+            --secondary: #B5179E;
+            --purple: #720CF3;
+            --cyan: #4CC9F0;
+            --dark: #0a0a0a;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--dark);
+            position: relative;
+            overflow: hidden;
+        }
+        body::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--purple), var(--cyan));
+            background-size: 400% 400%;
+            animation: gradientShift 10s ease infinite;
+            z-index: -1;
+        }
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        .form-container {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 25px;
+            padding: 50px;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+        h2 {
+            text-align: center;
+            color: white;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            background: linear-gradient(45deg, var(--primary), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .input-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+        input {
+            width: 100%;
+            padding: 18px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 15px;
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(247,37,133,0.3);
+            background: rgba(255,255,255,0.12);
+        }
+        input::placeholder { color: rgba(255,255,255,0.5); }
+        button {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(247,37,133,0.4);
+        }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: var(--cyan);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 12px 30px;
+            border: 1px solid var(--cyan);
+            border-radius: 25px;
+            transition: 0.3s;
+        }
+        .back-link:hover {
+            background: var(--cyan);
+            color: var(--dark);
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Add New Song</h2>
+        <form method="POST" action="add.do">
+            <div class="input-group">
+                <input type="text" name="song_id" placeholder="Song ID" required>
+            </div>
+            <div class="input-group">
+                <input type="text" name="title" placeholder="Song Title" required>
+            </div>
+            <div class="input-group">
+                <input type="text" name="artist" placeholder="Artist" required>
+            </div>
+            <div class="input-group">
+                <input type="text" name="album" placeholder="Album" required>
+            </div>
+            <div class="input-group">
+                <input type="text" name="duration" placeholder="Duration (minutes)" required>
+            </div>
+            <div class="input-group">
+                <input type="text" name="genre" placeholder="Genre" required>
+            </div>
+            <button type="submit">Add Song</button>
+        </form>
+        <a href="home.html" class="back-link">← Back to Dashboard</a>
+    </div>
+</body>
+</html>
